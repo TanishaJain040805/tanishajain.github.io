@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tanisha Jain - Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;font-family:'Space Grotesk',sans-serif;background:#1C1C1E;cursor:none}
+a,button,input,textarea,.clickable{cursor:none}
+#ring{position:fixed;width:18px;height:18px;border:2px solid #00C9A7;border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width 0.2s,height 0.2s;will-change:transform,left,top;mix-blend-mode:difference}
+#ring.hover{width:28px;height:28px}
+
+.page{display:none;width:100%;height:100vh;position:absolute;top:0;left:0;align-items:center;justify-content:center;animation:fadeIn 0.4s ease}
+.page.active{display:flex;z-index:1}
+
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes flipIn{from{opacity:0;transform:perspective(1200px) rotateY(15deg)}to{opacity:1;transform:perspective(1200px) rotateY(0)}}
+@keyframes flipOut{from{opacity:1;transform:perspective(1200px) rotateY(0)}to{opacity:0;transform:perspective(1200px) rotateY(-15deg)}}
+
+/* Dot-grid dark pages */
+.dark{background:#1C1C1E;color:#F7F7F5;background-image:radial-gradient(rgba(0,201,167,0.08) 1px,transparent 1px);background-size:28px 28px}
+.cream{background:#F7F7F5;color:#1C1C1E}
+
+/* Fixed corners */
+.corner{position:fixed;z-index:100;font-size:16px;user-select:none}
+.tl{top:32px;left:32px;color:#00C9A7;font-weight:700;cursor:pointer}
+.tr{top:32px;right:32px;color:rgba(255,255,255,0.4);font-size:16px;letter-spacing:1px;font-weight:400}
+.bl{bottom:32px;left:32px}
+.br{bottom:32px;right:32px}
+.nav-btn{color:#00C9A7;font-size:22px;cursor:pointer;background:none;border:none;padding:8px 12px;transition:transform 0.2s;font-family:'Space Grotesk',sans-serif;line-height:1}
+.nav-btn:hover{transform:scale(1.2)}
+
+/* Page 1 - Hero */
+.hero{text-align:center;position:relative}
+.hero h1{font-size:72px;font-weight:700;color:#F7F7F5;line-height:1.1;display:inline-block;position:relative}
+.hero h1::after{content:'';position:absolute;bottom:-4px;left:-4%;width:108%;height:8px;background:linear-gradient(90deg,transparent,#00C9A7 20%,#A8EDDC 50%,#00C9A7 80%,transparent);border-radius:4px;animation:wavy 3s ease-in-out infinite}
+@keyframes wavy{0%,100%{transform:translateX(-2px)}50%{transform:translateX(2px)}}
+.typewrap{height:48px;margin:20px 0 12px}
+#typewriter{font-size:30px;font-weight:400;color:#00C9A7;min-height:48px}
+#cursor{display:inline-block;width:3px;height:32px;background:#00C9A7;margin-left:4px;animation:blink 0.8s step-end infinite;vertical-align:middle}
+@keyframes blink{50%{opacity:0}}
+.hero-sub{font-size:16px;color:rgba(247,247,245,0.6);margin-top:4px;letter-spacing:0.3px}
+.floating-mint{position:absolute;color:#00C9A7;font-size:14px;opacity:0.3;user-select:none;pointer-events:none}
+.floating-mint.tl{top:40px;left:60px;opacity:0.5;font-size:20px}
+.floating-mint.tr{top:40px;right:60px;opacity:0.5;font-size:20px}
+.floating-mint.bl{bottom:40px;left:60px;opacity:0.5;font-size:20px}
+.floating-mint.br{bottom:40px;right:60px;opacity:0.5;font-size:20px}
+.bounce-down{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);text-align:center;color:#00C9A7;font-size:16px;letter-spacing:2px;text-transform:uppercase;animation:bounce 2s infinite}
+.bounce-down .arrow{display:block;font-size:20px;margin-top:4px}
+@keyframes bounce{0%,20%,50%,80%,100%{transform:translateX(-50%) translateY(0)}40%{transform:translateX(-50%) translateY(-8px)}60%{transform:translateX(-50%) translateY(-4px)}}
+
+/* Page 2 - About */
+.split-layout{display:flex;width:100%;max-width:1100px;padding:0 60px;gap:40px;align-items:center}
+.about-left{flex:0 0 auto;position:relative;width:60px}
+.about-left .side-label{font-size:120px;font-weight:700;color:#00C9A7;opacity:0.12;transform:rotate(-90deg);transform-origin:center;white-space:nowrap;position:absolute;left:-120px;top:50%;letter-spacing:8px;pointer-events:none}
+.about-right{flex:1}
+.about-photo{float:right;margin:0 0 20px 30px;width:220px;height:260px;border-radius:16px;border:2px solid #00C9A7;object-fit:cover}
+.about-right h2{font-size:36px;color:#F7F7F5;margin-bottom:16px}
+.about-right p{font-size:16px;line-height:1.7;color:rgba(247,247,245,0.75);margin-bottom:20px;max-width:620px}
+.status-pill{display:inline-block;background:rgba(0,201,167,0.12);color:#00C9A7;padding:6px 16px;border-radius:20px;font-size:16px;margin-bottom:20px;border:1px solid rgba(0,201,167,0.25)}
+.stat-chips{display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.stat-chip{background:rgba(255,255,255,0.05);border:1px solid rgba(0,201,167,0.2);border-radius:8px;padding:8px 16px;font-size:16px;color:#A8EDDC}
+.contact-row{display:flex;flex-wrap:wrap;gap:16px;font-size:16px;color:rgba(247,247,245,0.6)}
+.contact-row a{color:#00C9A7;text-decoration:none}
+.contact-row a:hover{text-decoration:underline}
+
+/* Pages 3,4,7 - Timeline */
+.timeline-wrap{width:100%;max-width:900px;padding:60px 80px;position:relative}
+.timeline-line{position:absolute;left:80px;top:60px;bottom:60px;width:2px;background:rgba(0,201,167,0.2)}
+.timeline-entry{position:relative;padding-left:40px;margin-bottom:40px}
+.timeline-entry:last-child{margin-bottom:0}
+.timeline-dot{position:absolute;left:-5px;top:4px;width:12px;height:12px;border-radius:50%;background:#00C9A7;border:2px solid #1C1C1E;z-index:2}
+.timeline-entry h3{font-size:36px;color:#F7F7F5;margin-bottom:2px}
+.timeline-entry .role{font-size:18px;color:#00C9A7;margin-bottom:2px}
+.timeline-entry .meta{font-size:16px;color:rgba(247,247,245,0.4);margin-bottom:10px}
+.timeline-entry ul{padding-left:0;list-style:none}
+.timeline-entry ul li{font-size:16px;color:rgba(247,247,245,0.7);line-height:1.6;padding-left:16px;position:relative}
+.timeline-entry ul li::before{content:'-';position:absolute;left:0;color:#00C9A7;opacity:0.5}
+.page-label{position:absolute;top:32px;right:60px;font-size:80px;font-weight:700;color:#00C9A7;opacity:0.08;letter-spacing:6px;pointer-events:none;text-transform:uppercase}
+.small-label{font-size:16px;color:rgba(0,201,167,0.3);text-transform:uppercase;letter-spacing:3px;margin-bottom:6px}
+
+/* Page 5 - Projects */
+.projects-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:1100px;padding:40px 60px;width:100%}
+.project-card{background:rgba(255,255,255,0.05);border:1px solid rgba(0,201,167,0.2);border-radius:16px;padding:28px;transition:transform 0.3s,box-shadow 0.3s;position:relative}
+.project-card:hover{transform:translateY(-6px);box-shadow:0 12px 40px rgba(0,201,167,0.15)}
+.cream .project-card{background:#fff;border-color:rgba(0,0,0,0.08)}
+.project-card h3{font-size:36px;margin-bottom:8px;color:inherit}
+.project-card p{font-size:16px;line-height:1.6;color:rgba(247,247,245,0.7);margin-bottom:8px}
+.cream .project-card p{color:rgba(28,28,30,0.7)}
+.project-card ul{padding-left:0;list-style:none;margin-bottom:12px}
+.project-card ul li{font-size:16px;line-height:1.6;color:rgba(247,247,245,0.7);padding-left:14px;position:relative}
+.project-card ul li::before{content:'›';position:absolute;left:0;color:#00C9A7}
+.cream .project-card ul li{color:rgba(28,28,30,0.7)}
+.project-card .tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tag{display:inline-block;padding:3px 10px;border-radius:12px;font-size:15px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase}
+.tag-mint{background:rgba(0,201,167,0.15);color:#00C9A7}
+.tag-yellow{background:#FFE08A;color:#1C1C1E}
+.project-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.project-btn{display:inline-block;padding:7px 18px;border:1px solid #00C9A7;color:#00C9A7;border-radius:6px;text-decoration:none;font-size:16px;font-weight:700;transition:all 0.2s}
+.project-btn:hover{background:#00C9A7;color:#1C1C1E}
+.cream .project-btn{color:#00C9A7}
+.cream .project-btn:hover{background:#00C9A7;color:#fff}
+
+/* Page 6 - Achievements */
+.badges-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:900px;padding:40px 60px;width:100%}
+.badge-card{background:rgba(255,255,255,0.05);border:1px solid rgba(0,201,167,0.2);border-radius:16px;padding:28px;transition:all 0.3s;position:relative}
+.badge-card:hover{box-shadow:0 0 30px rgba(0,201,167,0.2);border-color:#00C9A7}
+.badge-card:nth-child(odd){transform:rotate(-1deg)}
+.badge-card:nth-child(even){transform:rotate(1deg)}
+.badge-card h3{font-size:36px;color:#F7F7F5;margin-bottom:4px}
+.badge-card .meta{font-size:16px;color:rgba(247,247,245,0.4);margin-bottom:10px}
+.badge-card p{font-size:16px;color:rgba(247,247,245,0.7);line-height:1.6;margin-bottom:12px}
+
+/* Page 7 - Leadership */
+.lead-entry{position:relative;padding:24px 20px 24px 40px;margin-bottom:20px}
+.lead-number{position:absolute;left:0;top:-10px;font-size:200px;font-weight:700;color:rgba(0,201,167,0.06);pointer-events:none;z-index:0;line-height:1;user-select:none}
+.lead-content{position:relative;z-index:1}
+.lead-content h3{font-size:36px;color:#F7F7F5;margin-bottom:4px}
+.lead-content .role{font-size:18px;color:#00C9A7;margin-bottom:8px}
+.lead-content ul{padding-left:0;list-style:none}
+.lead-content ul li{font-size:16px;color:rgba(247,247,245,0.7);line-height:1.6;padding-left:16px;position:relative}
+.lead-content ul li::before{content:'-';position:absolute;left:0;color:#00C9A7;opacity:0.5}
+
+.bg-label{font-size:120px;font-weight:700;color:#00C9A7;opacity:0.06;position:absolute;bottom:20px;left:40px;pointer-events:none;z-index:0;white-space:nowrap}
+.bg-label.dark-text{color:#1C1C1E}
+.tr-label{position:absolute;top:40px;right:40px;font-size:13px;letter-spacing:3px;color:#00C9A7;opacity:0.8;z-index:2}
+.page-inner{position:relative;z-index:1;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+
+/* Page 8 - Skills */
+.skills-wrap{max-width:1000px;padding:40px 60px;width:100%}
+.skill-group{margin-bottom:40px}
+.skill-group:last-child{margin-bottom:0}
+.skill-group-label{font-size:16px;letter-spacing:2px;color:#00C9A7;text-transform:uppercase;margin-bottom:14px;font-weight:700}
+.skill-tags{display:flex;flex-wrap:wrap;gap:10px}
+.skill-tag{display:inline-block;padding:8px 18px;background:rgba(0,201,167,0.08);border:1px solid rgba(0,201,167,0.2);border-radius:20px;font-size:16px;color:#1C1C1E;animation:float 5s ease-in-out infinite;transition:all 0.2s}
+.skill-tag:nth-child(odd){animation-delay:0.5s}
+.skill-tag:nth-child(3n){animation-delay:1s}
+.skill-tag:nth-child(4n){animation-delay:1.5s}
+.skill-tag:nth-child(5n){animation-delay:2s}
+.skill-tag:hover{transform:scale(1.1) rotate(-2deg);background:#00C9A7;color:#1C1C1E;border-color:#00C9A7}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.dl-btn{display:inline-flex;align-items:center;justify-content:center;margin-top:40px;padding:14px 40px;background:rgba(0,201,167,0.12);border:2px solid #00C9A7;border-radius:40px;color:#00C9A7;font-size:16px;font-weight:700;text-decoration:none;transition:all 0.3s}
+.dl-btn:hover{background:#00C9A7;color:#1C1C1E}
+.dl-wrap{text-align:center}
+
+/* Page 9 - Contact */
+.contact-wrap{max-width:560px;padding:40px 20px;text-align:center;width:100%}
+.contact-wrap h2{font-size:40px;color:#F7F7F5;margin-bottom:10px}
+.contact-wrap .sub{font-size:16px;color:rgba(247,247,245,0.5);margin-bottom:36px;line-height:1.5}
+.form-group{margin-bottom:18px;text-align:left}
+.form-group input,.form-group textarea{width:100%;padding:12px 16px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:8px;color:#F7F7F5;font-family:'Space Grotesk',sans-serif;font-size:16px;outline:none;transition:border-color 0.3s}
+.form-group input:focus,.form-group textarea:focus{border-color:#00C9A7}
+.form-group textarea{resize:vertical;min-height:100px}
+.form-group input::placeholder,.form-group textarea::placeholder{color:rgba(247,247,245,0.3)}
+.submit-btn{width:100%;padding:14px;background:rgba(0,201,167,0.12);border:2px solid #00C9A7;border-radius:8px;color:#00C9A7;font-size:16px;font-weight:700;font-family:'Space Grotesk',sans-serif;cursor:pointer;transition:all 0.3s}
+.submit-btn:hover{background:#00C9A7;color:#1C1C1E}
+.form-msg{margin-top:16px;font-size:16px;min-height:24px}
+.contact-cards{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:32px;font-size:16px}
+.contact-cards a{color:#00C9A7;text-decoration:none}
+.contact-cards a:hover{text-decoration:underline}
+.contact-cards span{color:rgba(247,247,245,0.6)}
+.footer{text-align:center;padding:24px 0 0;font-size:16px;color:rgba(247,247,245,0.3)}
+.cream .footer{color:rgba(28,28,30,0.3)}
+
+/* Responsive */
+@media(max-width:768px){
+  .hero h1{font-size:44px}
+  #typewriter{font-size:24px}
+  .split-layout{flex-direction:column;padding:30px 20px;gap:16px}
+  .about-left{display:none}
+  .about-photo{float:none;display:block;margin:0 auto 16px}
+  .projects-grid,.badges-grid{grid-template-columns:1fr;padding:20px}
+  .timeline-wrap{padding:60px 20px 60px 40px}
+  .page-label{display:none}
+  .tl{top:16px;left:16px}
+  .tr{top:16px;right:16px}
+  .bl{bottom:16px;left:16px}
+  .br{bottom:16px;right:16px}
+  .skills-wrap{padding:30px 20px}
+  .corner{font-size:14px}
+  .lead-number{font-size:120px}
+  .contact-wrap h2{font-size:30px}
+}
+</style>
+</head>
+<body>
+
+<div id="ring"></div>
+
+<!-- Page 1 - Hero -->
+<div class="page active dark" data-page="1">
+  <div class="hero">
+    <span class="floating-mint tl">✦</span>
+    <span class="floating-mint tr">✦</span>
+    <span class="floating-mint bl">✦</span>
+    <span class="floating-mint br">✦</span>
+    <h1>Tanisha Jain</h1>
+    <div class="typewrap"><span id="typewriter"></span><span id="cursor"></span></div>
+    <div class="hero-sub">CGPA 9.02 · Graduating 2027 · Building things that actually convert</div>
+  </div>
+  <div class="bounce-down">
+    FLIP TO EXPLORE
+    <span class="arrow">→</span>
+  </div>
+</div>
+
+<!-- Page 2 - About -->
+<div class="page dark" data-page="2">
+  <span class="bg-label">ABOUT</span>
+  <span class="tr-label">ABOUT ✦</span>
+  <div class="page-inner">
+    <div style="display:flex; flex-direction:row; align-items:flex-start; gap:40px; width:100%; max-width:1100px; padding:0 60px;">
+      <div style="flex:1; display:flex; flex-direction:column; gap:20px;">
+        <h2>Hey, I'm Tanisha -</h2>
+        <p>A B.Tech ECE undergrad at IIIT Naya Raipur who somehow ended up obsessing over product strategy, growth loops, and why people abandon forms at step 2. I've led 15-20 person teams, shipped live landing pages, designed badge systems, and written funnel analyses that actually say something. I use AI like a co-founder and Figma like a second language.</p>
+        <div class="status-pill">⚡ Currently: Building cool things</div>
+        <div class="stat-chips">
+          <span class="stat-chip">9.02 CGPA</span>
+          <span class="stat-chip">45K+ Signups Led</span>
+          <span class="stat-chip">3 Case Study Finals</span>
+        </div>
+        <div class="contact-row">
+          <span>📧 tanisha23101@iiitnr.edu.in</span>
+          <span>📱 7587033588</span>
+          <span>💼 <a href="https://www.linkedin.com/in/tanisha-jain-2a8b10285/" target="_blank" rel="noopener">LinkedIn</a></span>
+        </div>
+      </div>
+      <div style="flex-shrink:0;">
+        <img src="photo.jpeg" alt="Tanisha Jain" style="width:220px; height:280px; object-fit:cover; object-position:top; border-radius:16px; border:2px solid #00C9A7; display:block;">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Page 3 - Experience 1/2 -->
+<div class="page dark" data-page="3">
+  <span class="bg-label">EXPERIENCE</span>
+  <span class="tr-label">EXPERIENCE ✦</span>
+  <div class="page-inner">
+    <span class="page-label">Experience ✦</span>
+    <div class="timeline-wrap" style="margin-left:40px">
+      <div class="timeline-line"></div>
+      <div class="timeline-entry">
+        <div class="timeline-dot"></div>
+        <h3>GS Labs (formerly GSSOC)</h3>
+        <div class="role">Project Manager Intern</div>
+        <div class="meta">Feb-May 2026 · Remote</div>
+        <ul>
+          <li>Led end-to-end delivery across design, product, outreach, GitHub, Discord (15-20 members)</li>
+          <li>Drove 45,000+ signups in 8-12 weeks</li>
+          <li>Defined sprint timelines, deliverables, KPIs; eliminated bottlenecks</li>
+          <li>Built KPI dashboards; drove process optimization across concurrent tracks</li>
+        </ul>
+      </div>
+      <div class="timeline-entry">
+        <div class="timeline-dot"></div>
+        <h3>Turing</h3>
+        <div class="role">Business Analyst Intern (Contract)</div>
+        <div class="meta">Mar-May 2026 · Remote</div>
+        <ul>
+          <li>Evaluated and annotated AI-generated outputs against structured rubrics</li>
+          <li>Synthesized patterns across large datasets → actionable product insights</li>
+          <li>Built dashboards; defined KPIs to track business metrics</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Page 4 - Experience 2/2 -->
+<div class="page dark" data-page="4">
+  <span class="bg-label">EXPERIENCE</span>
+  <span class="tr-label">EXPERIENCE ✦</span>
+  <div class="page-inner">
+    <span class="page-label">Experience ✦</span>
+    <div class="timeline-wrap" style="margin-left:40px">
+      <div class="timeline-line"></div>
+      <div class="timeline-entry">
+        <div class="timeline-dot"></div>
+        <h3>GrowthSchool</h3>
+        <div class="role">Founder's Office Intern - Content</div>
+        <div class="meta">Feb-Mar 2026 · Remote</div>
+        <ul>
+          <li>Engineered AI-assisted content workflows via prompt engineering to scale production</li>
+          <li>Supported GTM execution across social channels</li>
+          <li>Analyzed content metrics + engagement data to optimize strategy</li>
+        </ul>
+      </div>
+      <div class="timeline-entry">
+        <div class="timeline-dot"></div>
+        <h3>Frensei</h3>
+        <div class="role">Founder's Office Intern</div>
+        <div class="meta">Jan-Feb 2026 · Remote</div>
+        <ul>
+          <li>Built GTM strategy for a PhD researcher-focused platform</li>
+          <li>Identified institutional partnerships for early user acquisition</li>
+          <li>Conducted market + competitor analysis to sharpen positioning</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Page 5 - Projects -->
+<div class="page cream" data-page="5">
+  <span class="bg-label dark-text">PROJECTS</span>
+  <span class="tr-label">PROJECTS ✦</span>
+  <div class="page-inner">
+    <span class="page-label" style="color:rgba(28,28,30,0.08)">Projects ✦</span>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="tags"><span class="tag tag-mint">Product Analytics & UX</span></div>
+        <h3>EdTech Product Teardown & Growth Audit</h3>
+        <p>UX audit + funnel analysis of PhysicsWallah. Identified 5 critical drop-off points across acquisition-to-retention funnel.</p>
+        <ul>
+          <li>Defined 5 KPIs: DAU/MAU, session length, feature adoption, churn, NPS</li>
+          <li>Built mock analytics dashboard; PRD-style rec with RICE prioritization</li>
+          <li>Before/after wireframes via Lovable AI</li>
+        </ul>
+        <div class="project-btns">
+          <a href="https://distinct-settee-38a.notion.site/Product-Teardown-PhysicsWallah-Growth-UX-Audit-36c1c6916dbb80bdbf9cd90301fcc39f?source=copy_link" target="_blank" rel="noopener" class="project-btn">View on Notion →</a>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="tags"><span class="tag tag-yellow">Growth Strategy & Product</span></div>
+        <h3>NxtWave - 7 Days Free AI Skills Challenge</h3>
+        <p>Built full live landing page, registration form, 7-badge gamification system.</p>
+        <ul>
+          <li>Competitor teardown of Microsoft AI Skills Yatra → 3 key gaps: no regional language, zero WhatsApp strategy, no daily accountability loop</li>
+          <li>WhatsApp micro-ambassador growth experiment → 600+ projected registrations at ₹8 CPR</li>
+          <li>Funnel analysis: 55% drop at hero → hyper-local social proof fix → 15-20% projected lift</li>
+        </ul>
+        <div class="project-btns">
+          <a href="https://drive.google.com/drive/folders/16Hx0fg1Qt_1o7MqouE4Cq9oKR2IwCYbT?usp=sharing" target="_blank" rel="noopener" class="project-btn">View Project →</a>
+          <a href="https://7days-free-ai-challenge-nxtwave.figma.site/" target="_blank" rel="noopener" class="project-btn">Live Page ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Page 6 - Achievements -->
+<div class="page dark" data-page="6">
+  <span class="bg-label">ACHIEVEMENTS</span>
+  <span class="tr-label">ACHIEVEMENTS ✦</span>
+  <div class="page-inner">
+    <span class="page-label">Achievements ✦</span>
+    <div class="badges-grid">
+      <div class="badge-card">
+        <h3>She Hub Entrepreneurship Fellow</h3>
+        <div class="meta">May-Jul 2025</div>
+        <p>Designed sustainable business solution via user research, market analysis, competitor benchmarking, prototype validation.</p>
+        <div class="project-btns">
+          <a href="https://drive.google.com/drive/folders/1oo5ati8m7FVSajPiwR1LrxG8IAuS8EfR" target="_blank" rel="noopener" class="project-btn">View Proof →</a>
+        </div>
+      </div>
+      <div class="badge-card">
+        <h3>Case Study Competition Finalist</h3>
+        <div class="meta">IIT Kharagpur, DTU, NMIMS</div>
+        <p>Finalist at IIT Kharagpur, DTU, NMIMS. Strategies across fintech, FMCG, edtech using SWOT + STP frameworks.</p>
+        <div class="project-btns">
+          <a href="https://drive.google.com/drive/folders/1idCrYnFiGod3hWXZXZ_JfoxjJzf_rGRL" target="_blank" rel="noopener" class="project-btn">View Proof →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Page 7 - Leadership -->
+<div class="page dark" data-page="7">
+  <span class="bg-label">LEADERSHIP</span>
+  <span class="tr-label">LEADERSHIP ✦</span>
+  <div class="page-inner">
+    <span class="page-label">Leadership ✦</span>
+    <div class="timeline-wrap">
+      <div class="lead-entry">
+        <div class="lead-number">01</div>
+        <div class="lead-content">
+          <h3>Vice President, E-Cell, IIIT Naya Raipur</h3>
+          <div class="role">First female VP; led 40+ member team</div>
+          <ul>
+            <li>Organized E-Summit, hackathons, startup events → 60% participation growth</li>
+            <li>Secured sponsorships + partnerships for MUN 4.0, Technovate 5.0, Scientific Matrix</li>
+          </ul>
+          <div class="project-btns" style="margin-top:10px">
+            <a href="https://drive.google.com/drive/folders/1sj4Rp_ZYFpeBCFysUw7h1jcnFqLXJKZn" target="_blank" rel="noopener" class="project-btn">View Proof →</a>
+          </div>
+        </div>
+      </div>
+      <div class="lead-entry">
+        <div class="lead-number">02</div>
+        <div class="lead-content">
+          <h3>Partnerships Lead, IIIT Naya Raipur</h3>
+          <div class="role">Managed partnerships for major college events</div>
+          <ul>
+            <li>Managed partnerships: MUN 4.0, Technovate 5.0, Scientific Matrix</li>
+            <li>Secured corporate sponsorships + institutional collaborations for event funding</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Page 8 - Skills -->
+<div class="page cream" data-page="8">
+  <span class="bg-label dark-text">SKILLS</span>
+  <span class="tr-label">SKILLS ✦</span>
+  <div class="page-inner">
+    <span class="page-label" style="color:rgba(28,28,30,0.08)">Skills ✦</span>
+    <div class="skills-wrap">
+      <div class="skill-group">
+        <div class="skill-group-label">Product & Analytics</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Product Strategy</span>
+          <span class="skill-tag">User Research</span>
+          <span class="skill-tag">Funnel & KPI Analytics</span>
+          <span class="skill-tag">Roadmapping</span>
+          <span class="skill-tag">GTM Planning</span>
+          <span class="skill-tag">UX Analysis</span>
+          <span class="skill-tag">Feature Prioritization</span>
+          <span class="skill-tag">RICE Prioritization</span>
+          <span class="skill-tag">Competitor Benchmarking</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-label">Tools</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Figma</span>
+          <span class="skill-tag">SQL</span>
+          <span class="skill-tag">Power BI</span>
+          <span class="skill-tag">Tableau</span>
+          <span class="skill-tag">Notion</span>
+          <span class="skill-tag">MS Excel</span>
+          <span class="skill-tag">MS PowerPoint</span>
+          <span class="skill-tag">Canva</span>
+          <span class="skill-tag">Lovable AI</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-label">AI & Prompt Engineering</div>
+        <div class="skill-tags">
+          <span class="skill-tag">ChatGPT</span>
+          <span class="skill-tag">Claude</span>
+          <span class="skill-tag">Gemini</span>
+          <span class="skill-tag">Perplexity</span>
+          <span class="skill-tag">Notion AI</span>
+          <span class="skill-tag">Figma AI</span>
+          <span class="skill-tag">Canva AI</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-label">Soft Skills</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Cross-functional Collaboration</span>
+          <span class="skill-tag">Stakeholder Communication</span>
+          <span class="skill-tag">Leadership</span>
+          <span class="skill-tag">Critical Thinking</span>
+        </div>
+      </div>
+      <div class="dl-wrap">
+        <a href="https://drive.google.com/drive/u/0/folders/1PH8DMuoxVe4NWBkrvPDAgd7fFS7RN2dV" target="_blank" rel="noopener" class="dl-btn">Download Resume ↓</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Page 9 - Contact -->
+<div class="page dark" data-page="9">
+  <span class="bg-label">CONTACT</span>
+  <span class="tr-label">CONTACT ✦</span>
+  <div class="page-inner">
+    <div class="contact-wrap">
+      <h2>Let's build something ✦</h2>
+      <p class="sub">Whether it's a collab, an opportunity, or just a good product conversation - slide in.</p>
+      <form id="contactForm">
+        <input type="hidden" name="access_key" value="2b9f8da3-25fa-4e18-b297-b179aab15d1c">
+        <input type="hidden" name="subject" value="New Contact from Portfolio">
+        <div class="form-group">
+          <input type="text" name="name" placeholder="Your Name" required>
+        </div>
+        <div class="form-group">
+          <input type="email" name="email" placeholder="Your Email" required>
+        </div>
+        <div class="form-group">
+          <textarea name="message" placeholder="Your Message" rows="4" required></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Send it →</button>
+        <div class="form-msg" id="formMsg"></div>
+      </form>
+      <div class="contact-cards">
+        <span>📧 tanisha23101@iiitnr.edu.in</span>
+        <span>📱 7587033588</span>
+        <span>💼 <a href="https://www.linkedin.com/in/tanisha-jain-2a8b10285/" target="_blank" rel="noopener">LinkedIn</a></span>
+      </div>
+      <div class="footer">Designed & built with chaos and intention ✦ Tanisha Jain © 2026</div>
+    </div>
+  </div>
+</div>
+
+<!-- Fixed corners (on all pages) -->
+<span class="corner tl" id="logoLink">TJ ✦</span>
+<span class="corner tr" id="pageCounter">01 / 09</span>
+<button class="corner bl nav-btn" id="prevBtn">←</button>
+<button class="corner br nav-btn" id="nextBtn">→</button>
+
+<script>
+// Ring cursor
+const ring = document.getElementById('ring');
+let mx = -100, my = -100;
+let ringX = -100, ringY = -100;
+let rafId = null;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX;
+  my = e.clientY;
+  if (!rafId) {
+    rafId = requestAnimationFrame(function tick() {
+      ringX += (mx - ringX) * 0.2;
+      ringY += (my - ringY) * 0.2;
+      ring.style.left = ringX + 'px';
+      ring.style.top = ringY + 'px';
+      rafId = null;
+    });
+  }
+});
+
+document.querySelectorAll('a, button, input, textarea, .clickable, .nav-btn, #logoLink, .project-btn, .submit-btn, .dl-btn, .tag').forEach(el => {
+  el.addEventListener('mouseenter', () => ring.classList.add('hover'));
+  el.addEventListener('mouseleave', () => ring.classList.remove('hover'));
+});
+
+// Page state
+const pages = document.querySelectorAll('.page');
+const total = pages.length;
+let current = 0;
+
+function showPage(index) {
+  if (index < 0 || index >= total) return;
+  pages.forEach(p => p.classList.remove('active'));
+  pages[index].classList.add('active');
+  current = index;
+  document.getElementById('pageCounter').textContent = String(current + 1).padStart(2,'0') + ' / ' + String(total).padStart(2,'0');
+  window.scrollTo(0, 0);
+}
+
+document.getElementById('logoLink').addEventListener('click', () => showPage(0));
+document.getElementById('prevBtn').addEventListener('click', () => showPage(current - 1));
+document.getElementById('nextBtn').addEventListener('click', () => showPage(current + 1));
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft') { e.preventDefault(); showPage(current - 1); }
+  if (e.key === 'ArrowRight') { e.preventDefault(); showPage(current + 1); }
+});
+
+// Swipe
+let touchStartX = 0;
+let touchStartY = 0;
+document.addEventListener('touchstart', e => {
+  touchStartX = e.changedTouches[0].screenX;
+  touchStartY = e.changedTouches[0].screenY;
+}, { passive: true });
+document.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].screenX - touchStartX;
+  const dy = e.changedTouches[0].screenY - touchStartY;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+    if (dx > 0) showPage(current - 1);
+    else showPage(current + 1);
+  }
+}, { passive: true });
+
+// Typewriter
+const phrases = [
+  'Product Thinker.',
+  'Growth Strategist.',
+  'AI-Native Builder.',
+  'ECE @ IIIT Naya Raipur.'
+];
+let phraseIdx = 0;
+let charIdx = 0;
+let isDeleting = false;
+const typeEl = document.getElementById('typewriter');
+const cursorEl = document.getElementById('cursor');
+
+function typeLoop() {
+  const currentPhrase = phrases[phraseIdx];
+  if (!isDeleting) {
+    typeEl.textContent = currentPhrase.substring(0, charIdx + 1);
+    charIdx++;
+    if (charIdx === currentPhrase.length) {
+      isDeleting = true;
+      setTimeout(typingTick, 2000);
+      return;
+    }
+  } else {
+    typeEl.textContent = currentPhrase.substring(0, charIdx - 1);
+    charIdx--;
+    if (charIdx === 0) {
+      isDeleting = false;
+      phraseIdx = (phraseIdx + 1) % phrases.length;
+      setTimeout(typingTick, 400);
+      return;
+    }
+  }
+  setTimeout(typingTick, 80);
+}
+function typingTick() {
+  if (document.getElementById('typewriter')) typeLoop();
+}
+typeLoop();
+
+// Flip animation helper
+const origShow = showPage;
+showPage = function(index) {
+  if (index < 0 || index >= total) return;
+  const outPage = pages[current];
+  if (outPage) {
+    outPage.style.animation = 'flipOut 0.6s ease forwards';
+  }
+  pages.forEach(p => p.classList.remove('active'));
+  pages[index].style.animation = 'flipIn 0.6s ease';
+  pages[index].classList.add('active');
+  current = index;
+  document.getElementById('pageCounter').textContent = String(current + 1).padStart(2,'0') + ' / ' + String(total).padStart(2,'0');
+  // Clean up out animation
+  setTimeout(() => {
+    if (outPage) outPage.style.animation = '';
+  }, 600);
+  window.scrollTo(0, 0);
+};
+
+// Web3Forms
+document.getElementById('contactForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const msgEl = document.getElementById('formMsg');
+  msgEl.textContent = 'Sending...';
+  msgEl.style.color = '#00C9A7';
+  const formData = new FormData(this);
+  try {
+    const res = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      body: formData
+    });
+    const data = await res.json();
+    if (data.success) {
+      msgEl.innerHTML = '✦ Message sent! I\'ll get back to you soon.';
+      msgEl.style.color = '#00C9A7';
+      this.reset();
+    } else {
+      msgEl.textContent = 'Something went wrong. Email me directly.';
+      msgEl.style.color = '#ff6b6b';
+    }
+  } catch {
+    msgEl.textContent = 'Something went wrong. Email me directly.';
+    msgEl.style.color = '#ff6b6b';
+  }
+});
+
+// Console easter egg
+console.log('👀 nosy dev? i like you → linkedin.com/in/tanisha-jain-2a8b10285/');
+</script>
+</body>
+</html>
